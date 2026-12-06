@@ -105,8 +105,11 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
       parts: [{ text: message.trim().slice(0, 4000) }]
     });
 
-    const systemInstruction =
-      'You are UK Mini AI, a helpful, clear, and practical AI assistant built by Kamlesh Udepure. Reply in Hindi, English, or Hinglish based on how the user speaks.';
+    const SYSTEM_INSTRUCTION = `
+Tum UK Mini AI ho, ek helpful, clear aur friendly AI assistant.
+Hamesha saaf, seedha aur madadgar jawab do.
+Jab tak koi khaas na puche, kisi ka naam lekar khud ko introduce mat karo.
+`.trim();
 
     let modelToUse = await resolveModelName();
     let response;
