@@ -119,7 +119,7 @@ Jab tak koi khaas na puche, kisi ka naam lekar khud ko introduce mat karo.
         model: modelToUse,
         contents,
         config: {
-          systemInstruction,
+          systemInstruction: SYSTEM_INSTRUCTION,
           temperature: 0.7
         }
       });
